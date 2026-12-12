@@ -1,17 +1,35 @@
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-  canvas:active { cursor: grabbing; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
   html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-  #glow { opacity: .55; }
+  #glow { opacity: 0; }
   #msg {
     position: fixed; left: 0; right: 0;
     bottom: calc(6vh + env(safe-area-inset-bottom));
-    padding: 0 16px; text-align: center; color: #ff93a3;
+    padding: 0 16px; text-align: center; color: #ffd166;
     font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
-    text-shadow: 0 0 12px rgba(255,60,90,.7);
+    text-shadow: 0 0 12px rgba(255,190,50,.7);
     opacity: 0; transition: opacity 2.2s ease; pointer-events: none;
   }
   #msg.on { opacity: 1; }
     #msg p  { margin: 0; opacity: .75; font-size: clamp(13px, 2.4vw, 17px); letter-spacing: .08em; }
   #hint { position: fixed; top: 12px; right: 14px; font: 12px ui-monospace, monospace; color: #ffffff30; }
+  #time-preview {
+    position: fixed; z-index: 2; top: max(14px, env(safe-area-inset-top)); left: 14px;
+    width: min(320px, calc(100vw - 28px)); box-sizing: border-box;
+    padding: 12px; border: 1px solid rgba(255,209,102,.5); border-radius: 10px;
+    background: rgba(5,12,16,.88); color: #ffe2a0;
+    font: 12px ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  }
+  #time-preview[hidden] { display: none; }
+  #time-preview .preview-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  #preview-hour { color: #ffd166; font-weight: 700; }
+  #time-preview label { display: block; margin-bottom: 4px; color: #ffffffc0; }
+  #preview-slider { display: block; width: 100%; margin: 0 0 8px; accent-color: #ffd166; }
+  #time-preview .preview-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  #preview-live, #preview-play {
+    padding: 5px 8px; border: 1px solid #ffd16666; border-radius: 5px;
+    background: #101b0d; color: #ffd166; font: inherit; cursor: pointer;
+  }
+  #preview-live:focus-visible, #preview-play:focus-visible, #preview-slider:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

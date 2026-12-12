@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bloom</title>
+<title>Girasole</title>
 <meta name="theme-color" content="#f5f8ee">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+<link rel="icon" type="image/png" href="assets/icons/girasole%20(1).png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/midori-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/style.css">
@@ -13,7 +13,19 @@
 <body>
 <canvas id="glow"></canvas>
 <canvas id="c"></canvas>
-<div id="msg"><p id="sub"></p></div>
+<div id="msg" aria-live="polite"><p id="sub"></p></div>
+<aside id="time-preview" hidden aria-label="Controllo provvisorio dell'orario">
+  <div class="preview-heading">
+    <strong>Anteprima provvisoria</strong>
+    <output id="preview-hour" for="preview-slider" aria-live="polite">--:--</output>
+  </div>
+  <label for="preview-slider">Sposta il cursore per cambiare orario</label>
+  <input id="preview-slider" type="range" min="0" max="1439" step="1" value="720" aria-label="Orario simulato">
+  <div class="preview-actions">
+    <button id="preview-play" type="button">Riproduci giornata</button>
+    <button id="preview-live" type="button">Ripristina ora reale</button>
+  </div>
+</aside>
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>

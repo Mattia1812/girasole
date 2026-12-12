@@ -1,8 +1,7 @@
 /* ───────────── CONFIGURAZIONE: modifica qui ───────────── */
 const CONFIG = {
-  phrase:   "midori saur",          // testo che "riempie" i petali
-  intro:    "auguri miri <3",                       // testo digitato all'inizio
-  loop:     false,                         // true = si apre e si chiude all'infinito
-  unlockAt: 2026-12-14T00:00:00,                          // es. "2027-01-15T00:00:00": fino a quella data resta un bocciolo con il conto alla rovescia
+  phrase:   "nonna_anna",          // testo che riempie i petali
+  intro:    "auguri amore <3",                       // testo digitato all'inizio
+  unlockAt: null,                          // es. "2027-01-15T00:00:00": fino a quella data resta un bocciolo con il conto alla rovescia
 };
 /* ─────────────────────────────────────────────────────── */
