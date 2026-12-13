@@ -442,7 +442,10 @@
     sunPosition = getSunPosition(timestamp.getTime(), latitude, longitude);
     const minuteOfDay = simulatedMinutes === null ? 0 : Math.floor(simulatedMinutes);
     const simulationTime = `${String(Math.floor(minuteOfDay / 60)).padStart(2, '0')}:${String(minuteOfDay % 60).padStart(2, '0')}`;
-    const simulationPrefix = simulatedMinutes === null ? '' : `Prova ${simulationTime} · `;
+    const currentTime = simulatedMinutes === null
+      ? `${String(timestamp.getHours()).padStart(2, '0')}:${String(timestamp.getMinutes()).padStart(2, '0')}`
+      : simulationTime;
+    const simulationPrefix = simulatedMinutes === null ? `${currentTime} · ` : `Prova ${simulationTime} · `;
     if (sunPosition.elevation > TWILIGHT_END) {
       targetHeadAzimuth = sunPosition.azimuth;
       targetHeadTilt = clamp(Math.PI / 2 - sunPosition.elevation, 0, 42 * RAD);
